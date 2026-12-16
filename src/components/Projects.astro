@@ -3,17 +3,26 @@ import GitHub from "./icons/GitHub.astro"
 import Link from "./icons/Link.astro"
 import LinkButton from "./LinkButton.astro"
 import OpenAI from "./icons/OpenAI.astro"
+import TypeScript from "./icons/TypeScript.astro"
+import Telegram from "./icons/Telegram.astro"
+import GoogleCalendar from "./icons/GoogleCalendar.astro"
+import LMStudio from "./icons/LMStudio.astro"
+import Code from "./icons/Code.astro"
+import Notes from "./icons/Notes.astro"
 import type { Project } from '../types/portfolio'
 
 // Solo proyectos publicados y que se pueden probar. Los anteriores se retiraron (ninguno salió a la luz).
 // La carga automática desde GitHub (src/lib/github.ts) queda desactivada hasta que haya otro proyecto publicado.
 
+// Logos de marca de simple-icons (CC0). Strands Agents y Craft no tienen logo libre: icono genérico.
 const TAG_ICONS: Record<string, { class: string; icon?: any }> = {
-  'TypeScript':     { class: 'bg-[#235A97] text-white' },
-  'Strands Agents': { class: 'bg-slate-800 text-white' },
-  'LM Studio':      { class: 'bg-[#1F8A5B] text-white' },
-  'OpenAI':         { class: 'bg-[#1a1a1a] text-white', icon: OpenAI },
-  'Telegram':       { class: 'bg-[#2F62D8] text-white' },
+  'TypeScript':      { class: 'bg-[#235A97] text-white', icon: TypeScript },
+  'Strands Agents':  { class: 'bg-slate-800 text-white', icon: Code },
+  'LM Studio':       { class: 'bg-[#4338CA] text-white', icon: LMStudio },
+  'OpenAI':          { class: 'bg-[#1a1a1a] text-white', icon: OpenAI },
+  'Telegram':        { class: 'bg-[#0F6A9E] text-white', icon: Telegram },
+  'Google Calendar': { class: 'bg-[#1A5BC4] text-white', icon: GoogleCalendar },
+  'Craft':           { class: 'bg-[#3F3F46] text-white', icon: Notes },
 }
 
 const PROJECTS: (Project & { video?: string; demo?: string; detailsEs?: string[]; detailsEn?: string[] })[] = [
@@ -38,7 +47,7 @@ const PROJECTS: (Project & { video?: string; demo?: string; detailsEs?: string[]
     video: '/projects/asistente.mp4',
     demo: '/asistente/',
     github: 'https://github.com/vieirarmiguel/asistente-strands',
-    tags: ['TypeScript', 'Strands Agents', 'LM Studio', 'OpenAI', 'Telegram'],
+    tags: ['TypeScript', 'Strands Agents', 'LM Studio', 'OpenAI', 'Telegram', 'Google Calendar', 'Craft'],
     featured: true,
     order: 0,
   },
