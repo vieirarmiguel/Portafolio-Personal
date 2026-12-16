@@ -1,207 +1,120 @@
 ---
 import GitHub from "./icons/GitHub.astro"
-import NextJS from "./icons/NextJS.astro"
-import Tailwind from "./icons/Tailwind.astro"
 import Link from "./icons/Link.astro"
-import Dataset from "./icons/Dataset.astro"
 import LinkButton from "./LinkButton.astro"
-import MySQL from "./icons/MySQL.astro"
-import PostgreSQL from "./icons/PostgreSQL.astro"
-import Python from "./icons/Python.astro"
-import Java from "./icons/Java.astro"
-import Excel from "./icons/Excel.astro"
-import PowerBI from "./icons/PowerBI.astro"
-import Firebase from "./icons/Firebase.astro"
-import Flutter from "./icons/Flutter.astro"
-import NestJS from "./icons/NestJS.astro"
-import Supabase from "./icons/Supabase.astro"
 import OpenAI from "./icons/OpenAI.astro"
-import ReactIcon from "./icons/React.astro"
-import { getPortfolioProjects } from '../lib/github'
 import type { Project } from '../types/portfolio'
 
-const TAG_ICONS: Record<string, { class: string; icon: any }> = {
-  'React':        { class: 'bg-[#20232a] text-[#61DAFB]', icon: ReactIcon },
-  'Next.js':      { class: 'bg-black text-white',         icon: NextJS },
-  'Tailwind CSS': { class: 'bg-[#003159] text-white',     icon: Tailwind },
-  'MySQL':        { class: 'bg-[#084353] text-white',     icon: MySQL },
-  'PostgreSQL':   { class: 'bg-[#336791] text-white',     icon: PostgreSQL },
-  'Power BI':     { class: 'bg-[#9C7F34] text-white',     icon: PowerBI },
-  'Python':       { class: 'bg-[#003159] text-white',     icon: Python },
-  'Java':         { class: 'bg-[#663D00] text-white',     icon: Java },
-  'Firebase':     { class: 'bg-[#9C4323] text-white',     icon: Firebase },
-  'Excel':        { class: 'bg-[#0D321E] text-white',     icon: Excel },
-  'Flutter':      { class: 'bg-[#054A91] text-white',     icon: Flutter },
-  'NestJS':       { class: 'bg-[#E0234E] text-white',     icon: NestJS },
-  'Supabase':     { class: 'bg-[#1C3D2E] text-white',     icon: Supabase },
-  'OpenAI':       { class: 'bg-[#1a1a1a] text-white',     icon: OpenAI },
+// Solo proyectos publicados y que se pueden probar. Los anteriores se retiraron (ninguno salió a la luz).
+// La carga automática desde GitHub (src/lib/github.ts) queda desactivada hasta que haya otro proyecto publicado.
+
+const TAG_ICONS: Record<string, { class: string; icon?: any }> = {
+  'TypeScript':     { class: 'bg-[#235A97] text-white' },
+  'Strands Agents': { class: 'bg-slate-800 text-white' },
+  'LM Studio':      { class: 'bg-[#1F8A5B] text-white' },
+  'OpenAI':         { class: 'bg-[#1a1a1a] text-white', icon: OpenAI },
+  'Telegram':       { class: 'bg-[#2F62D8] text-white' },
 }
 
-const STATIC_PROJECTS: Project[] = [
+const PROJECTS: (Project & { video?: string; demo?: string; detailsEs?: string[]; detailsEn?: string[] })[] = [
   {
-    titleEs: 'Lucro',
-    titleEn: 'Lucro',
-    descEs: 'Ledger de cripto lote por lote. Cada compra conserva su precio: ves lo invertido, el valor y la ganancia de lo que sigue abierto.',
-    descEn: 'Lot-by-lot crypto ledger. Every buy keeps its price: see invested capital, current value and P&L on what is still open.',
-    image: '/projects/lucro.webp',
-    tags: ['React', 'Tailwind CSS', 'PostgreSQL'],
-    preview: 'https://lucro-two.vercel.app',
+    titleEs: 'Mi asistente personal con IA',
+    titleEn: 'My personal AI assistant',
+    descEs: 'Un agente hecho a mi medida para que no se me pase nada: me manda un brief cada mañana, bloquea tiempo en Google Calendar, crea tareas y recordatorios en Craft y recuerda lo que le cuento. Le hablo por Telegram, con texto o notas de voz. Inspirado en el taller de midudev con Strands Agents; lo construí desde cero, con IA como copiloto de código, y lo adapté a mi trabajo como PM.',
+    descEn: 'An agent built for me so nothing slips: it sends a morning brief, blocks time in Google Calendar, creates tasks and reminders in Craft and remembers what I tell it. I talk to it on Telegram, by text or voice notes. Inspired by midudev\'s Strands Agents workshop; I built it from scratch, with AI as a coding copilot, and adapted it to my work as a PM.',
+    detailsEs: [
+      'Híbrido: lo rutinario corre gratis en un modelo local en mi Mac; lo pesado va a la nube y siempre me avisa.',
+      'Seguridad por diseño: sin herramientas de la empresa, sin poder borrar nada y con tope de cambios por mensaje.',
+      'Detecta cuando el modelo dice que hizo algo que no hizo.',
+      'Una oficina en vivo para verlo trabajar paso a paso.',
+    ],
+    detailsEn: [
+      'Hybrid: routine work runs free on a local model on my Mac; heavy work goes to the cloud and it always tells me.',
+      'Secure by design: no company tools, it cannot delete anything and has a cap on changes per message.',
+      'It detects when the model claims to have done something it did not.',
+      'A live office to watch it work step by step.',
+    ],
+    image: '/projects/asistente.webp',
+    video: '/projects/asistente.mp4',
+    demo: '/asistente/',
+    github: 'https://github.com/vieirarmiguel/asistente-stands',
+    tags: ['TypeScript', 'Strands Agents', 'LM Studio', 'OpenAI', 'Telegram'],
     featured: true,
     order: 0,
   },
-  {
-    titleEs: 'Análisis de tasa de abandono de clientes',
-    titleEn: 'Customer Churn Rate Analysis',
-    descEs: '¿Por qué se van los clientes? Este análisis desglosa el churn por ubicación, edad, género y plan contratado para identificar los segmentos con mayor riesgo y los factores que lo explican.',
-    descEn: 'Why do customers leave? This analysis breaks down churn by location, age, gender and plan to identify the highest-risk segments and the factors that explain it.',
-    image: '/projects/BI_CHURN.webp',
-    tags: ['Power BI', 'PostgreSQL', 'Excel'],
-    preview: 'https://app.powerbi.com/view?r=eyJrIjoiNWMxYmZkZjctMTdmZi00NmViLWFjZTEtNmU4NjI4Zjc1NDExIiwidCI6ImUxOGVhZDk1LWZkY2ItNDE2MC05ZjY0LTg5ZDNhNWYxNWEyNCJ9',
-    dataset: 'https://drive.google.com/drive/folders/1WuzyeDklXYDkunIapGo3EViuUaDGla3n?usp=sharing',
-    featured: false,
-    order: 10,
-  },
-  {
-    titleEs: 'Análisis de satisfacción de empleados — Atlas Labs',
-    titleEn: 'Employee Satisfaction Analysis — Atlas Labs',
-    descEs: '¿Qué retiene al talento? Un análisis de RRHH que cruza salarios, diversidad, satisfacción laboral y desgaste para entender qué factores impactan la retención en una empresa de tecnología.',
-    descEn: 'What retains talent? An HR analysis crossing salaries, diversity, job satisfaction and burnout to understand what drives retention at a tech company.',
-    image: '/projects/BI_RRHH.webp',
-    tags: ['Power BI', 'PostgreSQL', 'Excel'],
-    preview: 'https://app.powerbi.com/view?r=eyJrIjoiNzQ2YmI3OTAtNDE4NS00ZDUxLTg1MzUtNGViNWI2Yjk0MTMxIiwidCI6ImUxOGVhZDk1LWZkY2ItNDE2MC05ZjY0LTg5ZDNhNWYxNWEyNCJ9',
-    dataset: 'https://drive.google.com/drive/folders/1lOqMWMxMCr7iXypOELSjb1P1oYtfv6X4?usp=sharing',
-    featured: false,
-    order: 11,
-  },
-  {
-    titleEs: 'Perspectivas del mercado laboral en ciencia de datos',
-    titleEn: 'Data Science Job Market Insights',
-    descEs: '¿Vale la pena entrar al campo de datos? Este análisis mapea la demanda real de perfiles, los salarios según experiencia y rol, y las habilidades que el mercado exige para quien quiera entrar o crecer en ciencia de datos.',
-    descEn: 'Is it worth entering the data field? This analysis maps real demand for profiles, salaries by experience and role, and the skills the market requires to enter or grow in data science.',
-    image: '/projects/BI_JOBS.webp',
-    tags: ['Power BI', 'MySQL', 'Excel'],
-    preview: 'https://app.powerbi.com/view?r=eyJrIjoiNGVkYmEwMWEtY2M0Mi00YWI1LWIxZmEtYzAxMjJmZmFmN2Q1IiwidCI6ImUxOGVhZDk1LWZkY2ItNDE2MC05ZjY0LTg5ZDNhNWYxNWEyNCJ9',
-    dataset: 'https://drive.google.com/drive/folders/1WoxQWfkLPk9wymdTMXjMUtxDLsTy3UXq?usp=sharing',
-    featured: false,
-    order: 12,
-  },
-  {
-    titleEs: 'Análisis de polaridad de comentarios de un restaurante',
-    titleEn: 'Restaurant Review Sentiment Analysis',
-    descEs: '¿Qué piensan realmente los clientes? Usando un modelo de NLP preentrenado, analicé los comentarios de un restaurante para medir el sentimiento — positivo, neutro o negativo — y entender qué aspectos generan cada reacción.',
-    descEn: 'What do customers really think? Using a pre-trained NLP model, I analyzed restaurant reviews to measure sentiment — positive, neutral or negative — and understand what aspects drive each reaction.',
-    image: '/projects/BI_EMOCIONES.webp',
-    tags: ['Power BI', 'Python'],
-    github: 'https://github.com/vieirarmiguel/Analisis_emociones',
-    preview: 'https://app.powerbi.com/view?r=eyJrIjoiNDM3MmM4ZmMtYWVkMC00NGQxLWEwYTktMDU1ZmJlYjgzNzM1IiwidCI6ImUxOGVhZDk1LWZkY2ItNDE2MC05ZjY0LTg5ZDNhNWYxNWEyNCJ9',
-    dataset: 'https://drive.google.com/drive/folders/1cj_oyLfZnQv-GnI33V02d8jYf5MDf_Gd?usp=sharing',
-    featured: false,
-    order: 13,
-  },
-  {
-    titleEs: 'Ondas en modulación AM',
-    titleEn: 'AM Modulation Waveforms',
-    descEs: 'Aplicación de escritorio para simular y visualizar modulación AM. Permite seleccionar tipo de onda portadora, frecuencia y amplitud, y comparar la señal original con la modulación resultante en tiempo real.',
-    descEn: 'Desktop app to simulate and visualize AM modulation. Select carrier wave type, frequency and amplitude, and compare the original signal with the resulting modulation in real time.',
-    image: '/projects/generador.webp',
-    tags: ['Python'],
-    github: 'https://github.com/vieirarmiguel/modulacionam',
-    featured: false,
-    order: 14,
-  },
-  {
-    titleEs: 'Medición Nutricional Antropométrica',
-    titleEn: 'Anthropometric Nutritional Assessment',
-    descEs: 'App Android para registrar y calcular parámetros nutricionales — IMC, circunferencia de brazo, semanas de gestación — en pacientes de todas las edades. Conectada a Firebase para almacenamiento y seguimiento en tiempo real.',
-    descEn: 'Android app to record and calculate nutritional parameters — BMI, arm circumference, weeks of gestation — for patients of all ages. Connected to Firebase for real-time storage and tracking.',
-    image: '/projects/androidapp.webp',
-    tags: ['Java', 'Firebase'],
-    github: 'https://github.com/vieirarmiguel/MedicionAntropometricaapp.git',
-    featured: false,
-    order: 15,
-  },
 ]
-
-let dynamicProjects: Project[] = []
-try {
-  dynamicProjects = await getPortfolioProjects()
-} catch (e) {
-  console.warn('[portfolio] GitHub fetch failed, using static projects only:', e)
-}
-
-const allProjects = [...STATIC_PROJECTS, ...dynamicProjects]
-  .filter((p, i, arr) => arr.findIndex((x) => x.titleEs === p.titleEs) === i)
-  .sort((a, b) => {
-    if (a.featured !== b.featured) return a.featured ? -1 : 1
-    return a.order - b.order
-  })
 ---
 
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="grid grid-cols-1 gap-6">
   {
-    allProjects.map((project) => {
-      return (
-        <article class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200 flex flex-col">
-          <div class="h-40 overflow-hidden">
-            <img
-              class="w-full h-full object-cover object-top"
-              loading="lazy"
-              src={project.image}
-              alt={project.titleEs}
+    PROJECTS.map((project) => (
+      <article class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm grid grid-cols-1 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <div class="bg-slate-50 border-b md:border-b-0 md:border-r border-slate-200">
+          {project.video ? (
+            <video
+              class="w-full h-full max-h-[560px] object-contain"
+              src={project.video}
+              poster={project.image}
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="Recreación de la oficina del asistente con datos inventados"
             />
-          </div>
-          <div class="p-4 flex flex-col flex-1">
-            <h3
-              class="text-base font-bold text-slate-900 mb-2 leading-snug"
-              data-i18n-es={project.titleEs}
-              data-i18n-en={project.titleEn}
-            >
-              {project.titleEs}
-            </h3>
-            <p
-              class="text-sm text-slate-600 line-clamp-3 mb-3"
-              data-i18n-es={project.descEs}
-              data-i18n-en={project.descEn}
-            >
-              {project.descEs}
-            </p>
-            <ul class="flex flex-wrap gap-x-2 gap-y-1 mb-4">
-              {project.tags.map((tagName) => {
-                const tagDef = TAG_ICONS[tagName]
-                const TagIcon = tagDef?.icon
-                return (
-                  <li>
-                    <span class={`flex gap-x-1 items-center rounded-full text-xs py-1 px-2 border ${tagDef ? tagDef.class + ' border-transparent' : 'bg-slate-700 text-white border-slate-600'}`}>
-                      {TagIcon && <TagIcon class="size-3" />}
-                      {tagName}
-                    </span>
-                  </li>
-                )
-              })}
+          ) : (
+            <img class="w-full h-full object-cover object-top" loading="lazy" src={project.image} alt={project.titleEs} />
+          )}
+        </div>
+        <div class="p-6 md:p-8 flex flex-col gap-4">
+          <h3 class="text-2xl font-bold text-slate-900 leading-snug" data-i18n-es={project.titleEs} data-i18n-en={project.titleEn}>
+            {project.titleEs}
+          </h3>
+          <p class="text-base text-slate-700 leading-relaxed" data-i18n-es={project.descEs} data-i18n-en={project.descEn}>
+            {project.descEs}
+          </p>
+          {project.detailsEs && (
+            <ul class="list-disc pl-5 space-y-1 text-sm text-slate-700">
+              {project.detailsEs.map((d, i) => (
+                <li data-i18n-es={d} data-i18n-en={project.detailsEn?.[i] ?? d}>{d}</li>
+              ))}
             </ul>
-            <footer class="flex items-center gap-x-3 mt-auto">
-              {project.github && (
-                <LinkButton href={project.github}>
-                  <GitHub class="size-4" />
-                  Code
-                </LinkButton>
-              )}
-              {project.preview && (
-                <LinkButton href={project.preview}>
-                  <Link class="size-4" />
-                  Preview
-                </LinkButton>
-              )}
-              {project.dataset && (
-                <LinkButton href={project.dataset}>
-                  <Dataset class="size-4" />
-                  Dataset
-                </LinkButton>
-              )}
-            </footer>
-          </div>
-        </article>
-      )
-    })
+          )}
+          <ul class="flex flex-wrap gap-x-2 gap-y-1">
+            {project.tags.map((tagName) => {
+              const tagDef = TAG_ICONS[tagName]
+              const TagIcon = tagDef?.icon
+              return (
+                <li>
+                  <span class={`flex gap-x-1 items-center rounded-full text-xs py-1 px-2 border ${tagDef ? tagDef.class + ' border-transparent' : 'bg-slate-700 text-white border-slate-600'}`}>
+                    {TagIcon && <TagIcon class="size-3" />}
+                    {tagName}
+                  </span>
+                </li>
+              )
+            })}
+          </ul>
+          <footer class="flex flex-wrap items-center gap-3 mt-auto pt-2">
+            {project.demo && (
+              <LinkButton href={project.demo}>
+                <Link class="size-4" />
+                <span data-i18n-es="Probar la demo" data-i18n-en="Try the demo">Probar la demo</span>
+              </LinkButton>
+            )}
+            {project.github && (
+              <LinkButton href={project.github}>
+                <GitHub class="size-4" />
+                <span data-i18n-es="Ver el código" data-i18n-en="View the code">Ver el código</span>
+              </LinkButton>
+            )}
+          </footer>
+          {project.demo && (
+            <p class="text-xs text-slate-500" data-i18n-es="La demo usa datos inventados y no tiene IA detrás: reproduce lo que hace el asistente real." data-i18n-en="The demo uses made-up data and no AI behind it: it replays what the real assistant does.">
+              La demo usa datos inventados y no tiene IA detrás: reproduce lo que hace el asistente real.
+            </p>
+          )}
+        </div>
+      </article>
+    ))
   }
 </div>

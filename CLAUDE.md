@@ -28,25 +28,15 @@ Sitio web de portafolio profesional. En producción.
 
 ## Proyectos incluidos
 
-### Dinámicos (desde GitHub)
-Se cargan en build desde repos con topic `portfolio` que tengan un `portfolio.json` en la raíz (ver `src/lib/github.ts`, requiere `GITHUB_TOKEN` en `.env`). Si `image` empieza con `/`, se sirve desde `public/` de este repo (necesario para repos privados); las imágenes reales viven en `public/projects/`.
+Solo proyectos publicados y que se pueden probar (los anteriores se retiraron en dic. 2026: ninguno salió a la luz).
+Se definen a mano en `src/components/Projects.astro` (`PROJECTS`). La carga desde GitHub (`src/lib/github.ts`,
+topic `portfolio` + `portfolio.json`) está desactivada hasta que haya otro proyecto publicado.
 
-El PAT `GITHUB_TOKEN` es fine-grained: hay que dar acceso al repo en GitHub → token → Repository access. Lucro también está en `STATIC_PROJECTS` para no depender de eso; el merge deduplica por título.
-
-1. Lucro (React + Tailwind CSS + PostgreSQL) — repo privado
-2. LinkedIn Generator (Next.js + Supabase + OpenAI + Stripe)
-3. Futbea (Flutter + Next.js + NestJS + PostgreSQL) — repo privado
-4. Scan Prices (Next.js + NestJS + PostgreSQL)
-5. Klaro CRM (Next.js + Supabase)
-6. GrowthOS (Next.js + PostgreSQL) — repo privado
-
-### Estáticos (en `Projects.astro`)
-1. Análisis de tasa de abandono de clientes (Power BI + PostgreSQL)
-2. Análisis de satisfacción de empleados Atlas Labs (Power BI)
-3. Perspectivas del mercado laboral en ciencia de datos (Power BI + MySQL)
-4. Análisis de polaridad de comentarios de restaurante (Python + Power BI)
-5. Ondas en modulación AM (Python)
-6. Medición Nutricional Antropométrica — app Android (Java + Firebase)
+1. Mi asistente personal con IA (TypeScript + Strands Agents + LM Studio + OpenAI + Telegram)
+   - Vídeo: `public/projects/asistente.mp4` (póster `asistente.webp`)
+   - Demo interactiva sin IA: `public/asistente/index.html` → vieirarmiguel.com/asistente/.
+     Se genera desde el repo del asistente con `pnpm exportar-demo <ruta>`; no editarla a mano aquí.
+   - Código: github.com/vieirarmiguel/asistente-stands
 
 ## Experiencia incluida
 
