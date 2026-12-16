@@ -36,7 +36,7 @@ topic `portfolio` + `portfolio.json`) está desactivada hasta que haya otro proy
    - Vídeo: `public/projects/asistente.mp4` (póster `asistente.webp`)
    - Demo interactiva sin IA: `public/asistente/index.html` → vieirarmiguel.com/asistente/.
      Se genera desde el repo del asistente con `pnpm exportar-demo <ruta>`; no editarla a mano aquí.
-   - Código: github.com/vieirarmiguel/asistente-stands
+   - Código: github.com/vieirarmiguel/asistente-strands
 
 ## Experiencia incluida
 
